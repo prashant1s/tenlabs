@@ -1,0 +1,48 @@
+.card {
+  background: #fffdf6;
+  border-radius: 16px;
+  color: var(--ink);
+  padding: clamp(22px, 3vw, 38px);
+  min-width: 0;
+}
+.top, .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top { font-size: .9rem; color: var(--muted); }
+.top select {
+  appearance: none;
+  background: #e8efe5;
+  color: var(--green);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  max-width: 76%;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 32px 9px 12px;
+  text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%), linear-gradient(135deg, var(--green) 50%, transparent 50%);
+  background-position: right 16px center, right 11px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.top span { white-space: nowrap; }
+.card h3 { margin: 30px 0 18px; font-size: clamp(1.65rem,2.6vw,2.25rem); line-height: 1.2; }
+.card p { color: var(--muted); line-height: 1.7; }
+.controls { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+.controls button {
+  cursor: pointer;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 650 .95rem var(--font-body), sans-serif;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+}
+.controls button:first-child { border-radius: 7px; background: var(--green); color: white; padding: 12px 16px; }
+.controls button:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media(max-width:450px) {
+  .controls { gap: 8px; }
+  .controls button { font-size: .875rem; }
+  .controls button:first-child { padding: 12px; }
+}

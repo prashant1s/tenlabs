@@ -1,15 +1,9 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { baseUrl } from "@/lib/library";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://tenlabs.online'
-
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/'],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
-  }
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
+    sitemap: new URL("/sitemap.xml", baseUrl).href,
+  };
 }

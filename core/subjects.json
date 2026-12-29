@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "operating-systems",
+    "title": "Operating Systems",
+    "description": "Processes, memory management, and the kernel.",
+    "source": "OS-Interview-Dark-Mode.pdf",
+    "questions": [
+      {
+        "question": "How does a process differ from a thread?",
+        "answer": "A process owns an address space and resources such as open files. Threads execute within that process and share those resources. Each thread still needs its own stack, registers, and instruction pointer."
+      },
+      {
+        "question": "What happens during a context switch?",
+        "answer": "The scheduler selects another runnable thread. The kernel saves the current thread’s execution state and restores the selected thread’s state. Switching between processes can also require switching address spaces."
+      },
+      {
+        "question": "What is virtual memory?",
+        "answer": "Each process addresses a virtual space. Page tables translate its virtual pages into physical frames and carry access permissions. This lets two processes use the same virtual address for different data."
+      },
+      {
+        "question": "How do monolithic kernels and microkernels differ?",
+        "answer": "A monolithic kernel runs services such as drivers and file systems in kernel space. A microkernel moves many services into separate processes. This isolates some faults, at the cost of more communication across process boundaries."
+      }
+    ]
+  },
+  {
+    "slug": "database-systems",
+    "title": "Database Systems",
+    "description": "SQL, relational design, and transactions.",
+    "source": "DBMS-SQL-Interview-Dark-Mode.pdf",
+    "questions": [
+      {
+        "question": "How does a schema differ from an instance?",
+        "answer": "A schema defines tables, column types, and constraints. An instance is the data stored at a particular moment. Inserting a student changes the instance. Adding a graduation-year column changes the schema."
+      },
+      {
+        "question": "What is the difference between a primary key and a foreign key?",
+        "answer": "A primary key identifies each row uniquely and cannot contain nulls. A foreign key connects a row to a referenced key. Many enrolments can reference the same student, while each enrolment keeps its own primary key."
+      },
+      {
+        "question": "When would you use a LEFT JOIN?",
+        "answer": "Use a left join when every row on the left must appear. To list all students and any offers they received, start with students and left join offers on student ID. Students without a match get nulls for offer columns."
+      },
+      {
+        "question": "Why group changes into a transaction?",
+        "answer": "A transaction lets related changes succeed or fail together. For a transfer, debit and credit belong in the same transaction. If the credit fails, rolling back prevents the debit from persisting alone."
+      }
+    ]
+  },
+  {
+    "slug": "computer-networks",
+    "title": "Computer Networks",
+    "description": "Protocols, DNS, and how requests travel.",
+    "source": "CN-Interview-Guide-Dark-Mode.pdf",
+    "questions": [
+      {
+        "question": "What does DNS resolve?",
+        "answer": "DNS provides records for a name. An A record maps a hostname to an IPv4 address and an AAAA record to IPv6. A resolver can reuse a cached response until its time to live expires."
+      },
+      {
+        "question": "How do TCP and UDP differ?",
+        "answer": "TCP delivers an ordered byte stream with retransmission and flow control. UDP sends individual datagrams with no built-in guarantee of delivery or ordering. An application using UDP decides how to handle missing messages."
+      },
+      {
+        "question": "What does a router do?",
+        "answer": "A router forwards IP packets between networks. It looks up the destination address in its routing table, usually choosing the most specific matching prefix to determine the next hop."
+      },
+      {
+        "question": "What happens on an uncached HTTPS page request?",
+        "answer": "The browser resolves the hostname, establishes a connection, and negotiates secure transport. It sends the HTTP request, receives the response, parses the document, and requests resources such as stylesheets and images."
+      }
+    ]
+  },
+  {
+    "slug": "object-oriented-programming",
+    "title": "Object-Oriented Programming",
+    "description": "Classes, interfaces, and the four pillars of OOP.",
+    "source": "OOPs_Interview-Dark-Mode.pdf",
+    "questions": [
+      {
+        "question": "What does encapsulation protect?",
+        "answer": "Encapsulation keeps state and the operations that manage it together. A bank account can keep its balance private and expose a withdrawal method that checks available funds before updating it."
+      },
+      {
+        "question": "How does abstraction differ from encapsulation?",
+        "answer": "Abstraction defines the operations a caller needs, such as sending a notification. Encapsulation controls access to the state and details behind those operations, such as the queue used to deliver messages."
+      },
+      {
+        "question": "What is runtime polymorphism?",
+        "answer": "Code calls a common interface and the implementation is selected from the object’s actual type at runtime. A list of shapes can call area on every shape while circles and rectangles calculate it differently."
+      },
+      {
+        "question": "When is composition useful?",
+        "answer": "Composition builds an object from collaborators. A checkout service can contain a payment processor and receive a different implementation for testing. This allows behavior to vary without making checkout a subtype of the processor."
+      }
+    ]
+  },
+  {
+    "slug": "data-structures",
+    "title": "Data Structures",
+    "description": "Array patterns, two pointers, and complexity.",
+    "source": "Array_DSA_OA_Questions_Solutions-Dark-Mode.pdf",
+    "questions": [
+      {
+        "question": "How do you find the largest element in one pass?",
+        "answer": "For a nonempty array, initialise the maximum to its first element. Compare each remaining value and replace the maximum when the value is larger. This takes O(n) time and O(1) extra space and works for negative values."
+      },
+      {
+        "question": "How do you find the second-largest distinct value?",
+        "answer": "Track the largest and second-largest distinct values seen so far. When a new maximum appears, demote the previous maximum. Otherwise update the runner-up only for a smaller distinct value. Report no result if the array contains fewer than two distinct values."
+      },
+      {
+        "question": "How can you reverse an array in place?",
+        "answer": "Put one pointer at each end. Swap the elements they reference, then move both pointers inward until they meet or cross. Each pair is swapped once, giving O(n) time and O(1) extra space."
+      },
+      {
+        "question": "How do two pointers find a target sum in a sorted array?",
+        "answer": "Start at opposite ends. If the sum is too small, advance the left pointer. If it is too large, move the right pointer back. Stop on a match or when the pointers meet. Sorted order makes each discarded endpoint safe to eliminate."
+      }
+    ]
+  },
+  {
+    "slug": "software-engineering",
+    "title": "Software Engineering",
+    "description": "Delivery models, testing, and team practices.",
+    "source": "SE-SDLC-Agile-Scrum-Dark-Mode.pdf",
+    "questions": [
+      {
+        "question": "How do iterative and incremental delivery differ?",
+        "answer": "Iteration revisits a solution to improve it. An increment adds a usable piece of functionality. A team can do both by releasing basic search, adding filters later, and refining ranking after user feedback."
+      },
+      {
+        "question": "What makes an acceptance criterion useful?",
+        "answer": "It describes an observable condition that must hold for a feature to be accepted. For example, a student who submits a correct answer sees their score increase once. The team can verify that behavior directly."
+      },
+      {
+        "question": "What does a sprint retrospective produce?",
+        "answer": "The team inspects how the last sprint went and chooses improvements to its way of working. A concrete outcome might be to review acceptance criteria together before starting the next feature."
+      },
+      {
+        "question": "What distinguishes unit and integration tests?",
+        "answer": "A unit test checks a small component in isolation. An integration test checks that components work together, such as verifying that submitting an answer stores the correct result in the database."
+      }
+    ]
+  }
+]

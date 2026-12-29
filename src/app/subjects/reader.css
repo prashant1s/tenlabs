@@ -1,0 +1,123 @@
+.studyPage {
+  background: #fff;
+  color: #202923;
+}
+body:has(.studyPage) :is(.nav, .foot), .studyLayout {
+  width: 100%;
+  max-width: 1740px;
+  padding-inline: clamp(16px, 2.25vw, 40px);
+}
+.studyLayout {
+  --sidebar-width: clamp(220px, 17vw, 252px);
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: clamp(24px, 2.5vw, 44px);
+  margin: auto;
+}
+/* Reserve the final column for desktop ads, even before an ad loads. */
+@media (min-width: 1152px) {
+  .studyLayout {
+    --ad-width: 140px;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) [ad] var(--ad-width);
+    column-gap: 24px;
+  }
+}
+@media (min-width: 1440px) {
+  .studyLayout { --ad-width: 260px; }
+}
+.subjectNav {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 28px 14px 32px 0;
+  overflow: auto;
+  border-right: 1px solid #dedfe0;
+}
+.subjectNav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: .94rem;
+  line-height: 1.35;
+}
+.subjectNav a:first-child { font-weight: 700; margin-bottom: 10px; }
+.subjectNav a:hover, .contents a:hover { background: #f2f6f3; }
+.subjectNav a[aria-current] { background: #e3f3e9; color: #145f3f; font-weight: 600; }
+.subjectNav small { color: #506259; }
+.studyArticle { padding: 40px 0 100px; min-width: 0; overflow-wrap: anywhere; }
+.studyArticle h1, .question h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.24;
+}
+.studyArticle h1 { font-size: clamp(2rem, 3.3vw, 2.75rem); margin: 16px 0; }
+.studyArticle > p { color: var(--muted); }
+.studyTools {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  background: white;
+  box-shadow: 0 1px #e0e5e1;
+}
+.studyTools label {
+  border: 1px solid #b7c6bd;
+  color: var(--green);
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+.studyTools label:focus-within { outline: 2px solid #22754f; }
+.studyTools input { border: 0; outline: none; font: inherit; min-width: 0; flex: 1; }
+.studyTools span, .questionMeta, .question .keywords { font-size: .875rem; color: #53675d; }
+.contents { border: 0; }
+.contents summary { color: #17613d; display: list-item; list-style: disclosure-closed; }
+.contents[open] summary { list-style: disclosure-open; }
+.contents div { max-height: 40vh; overflow: auto; }
+.contents a { display: block; padding: 9px 12px; }
+.question { scroll-margin-top: 75px; padding: 28px 0; border-top: 1px solid #dce2dd; }
+.question:target h2 { color: #13633c; }
+.questionMeta { display: flex; flex-wrap: wrap; gap: 6px 15px; align-items: center; }
+.questionMeta strong { color: #196040; }
+.questionMeta a { margin-left: auto; padding: 4px; display: flex; }
+.question h2 { font-size: clamp(1.35rem, 2vw, 1.65rem); margin: 8px 0 18px; }
+.question p { font-size: 1.05rem; line-height: 1.75; margin: 13px 0; }
+@media (min-width: 640px) {
+  .question p:not(.keywords) {
+    text-align: justify;
+    text-align-last: start;
+  }
+}
+.question pre, .comparison { overflow: auto; margin: 18px 0; border-radius: 7px; }
+.question pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 20px;
+  color: #ebf4ed;
+  background: #19271f;
+  font: .94rem/1.65 Consolas, monospace;
+}
+.comparison { border: 1px solid #cedbd2; }
+.comparison table { border-collapse: collapse; width: 100%; font-size: .96rem; }
+.comparison th, .comparison td { min-width: 130px; text-align: left; vertical-align: top; padding: 12px; border: 1px solid #dce5de; }
+.comparison th { background: #e6f2ea; color: #16492f; }
+.comparison tr:nth-child(even) { background: #fafcfb; }
+@media(max-width: 980px) {
+  .studyLayout { display: block; }
+  .subjectNav { position: static; height: auto; display: flex; padding: 12px 0; border: 0; border-bottom: 1px solid #dce2dd; }
+  .subjectNav a { flex-shrink: 0; }
+  .subjectNav a:first-child { margin: 0; }
+  .studyArticle { padding-top: 22px; }
+  .studyTools { gap: 8px; }
+}
