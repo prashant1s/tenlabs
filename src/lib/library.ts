@@ -23,7 +23,7 @@ export const companies = [
     slug: "capgemini-2027",
     title: "Capgemini Exceller 2027",
     caption: "Exceller 2027",
-    description: "Open the Google Drive folder for interview questions, technical MCQs, debugging exercises and AI-assisted coding practice.",
+    description: "Preview the Round 1 English questions or open Google Drive for technical MCQs, debugging exercises and AI-assisted coding practice.",
     driveUrl: "https://drive.google.com/drive/folders/1st5rf24OrQPG3UPpcZxK9YydLjNrqfSr?usp=drive_link",
     path: ["data-structures", "sql", "software-engineering"],
     exercise: "A program counts every test submission as a separate student. Explain how you would find the bug, count each student only once and test the fix with repeated submissions.",
