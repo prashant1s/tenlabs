@@ -27,8 +27,8 @@ body:has(.studyPage) :is(.nav, .foot), .studyLayout {
 }
 .subjectNav {
   position: sticky;
-  top: 0;
-  height: 100dvh;
+  top: var(--header-height);
+  height: calc(100dvh - var(--header-height));
   padding: 28px 14px 32px 0;
   overflow: auto;
   border-right: 1px solid #dedfe0;
@@ -59,7 +59,7 @@ body:has(.studyPage) :is(.nav, .foot), .studyLayout {
 .studyTools {
   position: sticky;
   z-index: 1;
-  top: 0;
+  top: var(--header-height);
   display: flex;
   align-items: center;
   gap: 14px;

@@ -2,9 +2,6 @@ import Link from "next/link";
 import { BookOpen, Cpu, Database, Network, Layers, Braces, Workflow } from "lucide-react";
 import { subjects, companies } from "@/lib/library";
 const icons = [Cpu, Database, Network, Layers, Braces, Workflow];
-export function Brand() {
-  return <Link className="brand" href="/" aria-label="TenLabs Prep home"><span className="mark"><BookOpen size={23}/></span>TenLabs<span className="brandPrep">Prep</span></Link>;
-}
 export function SubjectCard({subject}: {subject: typeof subjects[number]}) {
   const index = subjects.findIndex(item => item.slug === subject.slug);
   const Icon = icons[index] ?? BookOpen;
