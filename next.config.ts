@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
       { pathname: "/study-desk.webp", search: "" },
       { pathname: "/campus-desk.webp", search: "" },
       { pathname: "/professor-notes/*.png", search: "" },
+      { pathname: "/companies/*.png", search: "" },
+      { pathname: "/companies/capgemini-2027/*.webp", search: "" },
     ],
   },
 };

@@ -53,7 +53,7 @@ export function RoundOnePreview() {
           </div>
         ) : (
           <Image className={styles.paper} src={`${folder}/${number}.webp`} key={number}
-            width={1190} height={1684} unoptimized
+            width={1190} height={1684} sizes="(max-width: 680px) 85vw, 570px"
             alt={`Round 1, page ${number}. ${page.title}. Select Text view to read the transcript.`}/>
         )}
       </div>

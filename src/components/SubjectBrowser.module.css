@@ -4,6 +4,7 @@
 }
 .tools { justify-content: space-between; gap: 18px; margin: 25px 0 22px; }
 .filters { gap: 6px; }
+.filters button { min-height: 44px; }
 .filters button, .empty button {
   font: inherit;
   font-size: .94rem;
@@ -15,14 +16,14 @@
   background: transparent;
   padding: 10px 18px;
 }
-.filters button:hover { background: #e8ede4; }
+.filters button:hover { background: var(--green-soft); }
 .filters button[aria-pressed=true] { background: var(--green); color: white; }
 .search {
-  border: 1px solid #cfd6cb;
-  background: #fffefa;
+  border: 1px solid var(--rule);
+  background: var(--surface);
   padding: 10px 14px;
   gap: 9px;
-  color: #607066;
+  color: var(--muted);
   border-radius: 9px;
 }
 .search:focus-within { outline: 2px solid var(--green); }
@@ -33,11 +34,11 @@
   gap: 14px;
   border-radius: 12px;
   border: 1px solid var(--rule);
-  background: #fffefa;
+  background: var(--surface);
   transition: border-color .18s, box-shadow .18s;
   min-height: 112px;
 }
-.guide:hover, .random:hover { border-color: #859d89; box-shadow: 0 4px 15px #16372b0c; }
+.guide:hover, .random:hover { border-color: var(--green); box-shadow: 0 4px 15px #16372b0c; }
 .icon {
   display: grid;
   place-items: center;
@@ -45,15 +46,15 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: #e6eee2;
-  color: #285d43;
+  background: var(--green-tint);
+  color: var(--green);
 }
 .guide:nth-child(4n + 2) .icon { color: #a24b24; background: #fae9dc; }
 .guide:nth-child(4n + 3) .icon { color: #365c80; background: #e6eef5; }
 .guide:nth-child(4n + 4) .icon { color: #715886; background: #efe9f6; }
 .guide h3 { font: 650 1.06rem/1.26 var(--font-body), sans-serif; letter-spacing: -.025em; }
 .guide div span { display: block; color: var(--muted); font-size: .895rem; margin-top: 5px; }
-.random { font: inherit; font-weight: 600; cursor: pointer; justify-content: center; color: var(--green); background: #eeefe6; }
+.random { font: inherit; font-weight: 600; cursor: pointer; justify-content: center; color: var(--green); background: var(--green-soft); }
 .empty { grid-column: 1/-1; }
 .empty button { text-decoration: underline; }
 @media(max-width:1120px) {
@@ -62,7 +63,7 @@
 @media(max-width:880px) {
   .results { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .tools { align-items: stretch; flex-direction: column-reverse; gap: 14px; }
-  .search input { flex: 1; width: 0; font-size: 1rem; }
+  .search input { flex: 1; width: 0; min-width: 0; font-size: 1rem; }
 }
 @media(max-width:560px) {
   .filters { gap: 2px; justify-content: space-between; flex-wrap: wrap; }

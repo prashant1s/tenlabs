@@ -27,7 +27,7 @@
 .hero p { font-size: clamp(1.08rem, 1.35vw, 1.22rem); max-width: 475px; margin: 0; color: var(--muted); line-height: 1.63; }
 .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
 .art { width: 100%; height: auto; mix-blend-mode: multiply; }
-.companyBand { border-block: 1px solid var(--rule); background: #f1f2e9; }
+.companyBand { border-block: 1px solid var(--rule); background: var(--green-soft); }
 .companies, .companies > div {
   display: flex;
   align-items: center;
@@ -39,7 +39,7 @@
   font: 600 1rem/1.4 var(--font-body), sans-serif;
   letter-spacing: -.015em;
   padding: 8px 5% 8px 0;
-  border-right: 1px solid #c8cfc2;
+  border-right: 1px solid var(--rule);
 }
 .companies h2 a:hover { text-decoration: underline; }
 .companies > div { flex: 1; gap: 4%; }
@@ -57,10 +57,10 @@
 .library, .practice, .project, .faq { padding-block: clamp(50px, 5.2vw, 80px); }
 .library { scroll-margin-top: 0; }
 .split, .project, .faq { display: grid; align-items: center; gap: 7%; grid-template-columns: .89fr 1.11fr; }
-.practice { background: #183d30; color: #fffcf4; }
+.practice { background: var(--green-deep); color: #f4fff8; }
 .practice .kicker { color: #f1b992; }
 .practice h2 { font-size: clamp(2.8rem, 4.6vw, 4.4rem); margin-top: 22px; letter-spacing: -.04em; }
-.practice h2 em { color: #e2e9c9; font-weight: 450; }
+.practice h2 em { color: #bce9cd; font-weight: 450; }
 .split > div:first-child p { color: #e3ece4; max-width: 390px; font-size: 1.1rem; margin: 18px 0 0; }
 .project { border-block: 1px solid var(--rule); grid-template-columns: .93fr 1.07fr; }
 .project img { width: 100%; height: 100%; max-height: 490px; object-fit: cover; border-radius: 15px; }

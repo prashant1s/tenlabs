@@ -19,8 +19,8 @@
   gap: clamp(24px, 3vw, 44px);
   padding: clamp(24px, 3vw, 40px);
   margin-top: 26px;
-  background: #eff1e9;
-  border: 1px solid #d5dfd1;
+  background: var(--green-soft);
+  border: 1px solid var(--rule);
   border-radius: 16px;
 }
 .thumbnails { display: grid; gap: 14px; }
@@ -28,8 +28,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #f9faf6;
-  border: 1px solid #ccd6ca;
+  background: var(--surface);
+  border: 1px solid var(--rule);
   border-radius: 10px;
   padding: 12px;
   font-weight: 600;
@@ -85,7 +85,7 @@
 .frame .play:not(.preview) { background: var(--rust); bottom: -18px; left: 50%; transform: translateX(-50%); }
 .frame button:not(.preview):hover, .toolbar button:hover { filter: brightness(1.2); }
 .caption, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.caption { margin-top: 32px; min-height: 80px; }
+.caption { margin-top: 32px; min-height: 80px; flex-wrap: wrap; }
 .caption p { margin-top: 5px; }
 .caption a { flex-shrink: 0; }
 .dialog {

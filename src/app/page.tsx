@@ -59,11 +59,11 @@ export default function Home() {
           <h2 id="company-heading"><Link href="/companies">Company study paths</Link></h2>
           <div>
             {companies.map(company => (
-              <Link key={company.slug} href={`/companies/${company.slug}`}
+              <Link key={company.slug} href={`/companies/${company.slug}`} prefetch={false}
                 className={company.caption ? styles.featuredCompany : undefined}
                 aria-label={`${company.title} placement preparation`}>
                 <Image src={`/companies/${company.slug}.png`} alt={company.title}
-                  unoptimized width={150} height={60} className={styles[company.slug]}/>
+                  width={150} height={60} sizes="(max-width: 560px) 22vw, 150px" className={styles[company.slug]}/>
                 {company.caption && <span>{company.caption}</span>}
               </Link>
             ))}

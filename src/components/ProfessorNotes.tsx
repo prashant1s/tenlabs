@@ -90,7 +90,7 @@ export function ProfessorNotes() {
           {folders.map((item, position) => (
             <button key={item.url} type="button" aria-pressed={index === position}
               onClick={() => select(position)}>
-              <Image src={item.image} width={108} height={66} alt=""/>
+              <Image src={item.image} width={108} height={66} sizes="108px" alt=""/>
               {item.title}
             </button>
           ))}

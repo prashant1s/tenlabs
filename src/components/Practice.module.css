@@ -1,5 +1,5 @@
 .card {
-  background: #fffdf6;
+  background: var(--surface);
   border-radius: 16px;
   color: var(--ink);
   padding: clamp(22px, 3vw, 38px);
@@ -8,8 +8,9 @@
 .top, .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .top { font-size: .9rem; color: var(--muted); }
 .top select {
+  min-height: 44px;
   appearance: none;
-  background: #e8efe5;
+  background: var(--green-tint);
   color: var(--green);
   font: inherit;
   font-weight: 650;

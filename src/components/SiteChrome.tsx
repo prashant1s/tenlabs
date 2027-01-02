@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUp, CodeXml, Cpu, Server } from "lucide-react";
 import { companies, subjectGroups, subjects } from "@/lib/library";
 import { PrimaryNav } from "./PrimaryNav";
@@ -7,12 +8,7 @@ import styles from "./SiteChrome.module.css";
 function Brand() {
   return (
     <Link className={styles.brand} href="/" aria-label="TenLabs Prep home">
-      <svg width="43" height="43" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <rect width="44" height="44" rx="12" fill="currentColor"/>
-        <path d="M15 19a7 7 0 0 1 14 0" fill="#ff9b59"/>
-        <path d="M22 6v3m-8.5 0 2 2.5M30.5 9l-2 2.5M9 14l3 1m23-1-3 1" stroke="#ffb681" strokeWidth="1.6" strokeLinecap="round"/>
-        <path d="M8 18q8-.5 14 4 6-4.5 14-4v13q-8-.5-14 4-6-4.5-14-4Zm14 4v13" stroke="var(--paper)" strokeWidth="2.2" strokeLinejoin="round"/>
-      </svg>
+      <Image src="/brand.svg" alt="" width={43} height={43} unoptimized/>
       <span>TenLabs <em>Prep</em></span>
     </Link>
   );
