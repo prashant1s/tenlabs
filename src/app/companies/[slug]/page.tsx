@@ -4,6 +4,7 @@ import { FolderOpen } from "lucide-react";
 import { companies, subjects, pageMeta } from "@/lib/library";
 import { BreadcrumbData } from "@/components/StructuredData";
 import { RoundOnePreview } from "@/components/RoundOnePreview";
+import { DebuggingAssessment } from "@/components/DebuggingAssessment";
 type Props = {params: Promise<{slug:string}>};
 export function generateStaticParams() { return companies.map(({slug})=>({slug})); }
 async function readCompany({params}:Props) {
@@ -31,7 +32,13 @@ export default async function Track(props:Props) {
           <FolderOpen size={19} aria-hidden="true"/>Open in Google Drive
         </a>
       )}
-      {c.slug === "capgemini-2027" && <RoundOnePreview/>}
+      {c.slug === "capgemini-2027" && (
+        <>
+          <p><a className="textLink" href="#ai-debugging">Jump to the 10 AI debugging questions</a></p>
+          <RoundOnePreview/>
+          <DebuggingAssessment/>
+        </>
+      )}
       <h2>Suggested study order</h2>
       <ol className="path">
         {c.path.map(slug => {
